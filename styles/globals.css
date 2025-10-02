@@ -1,26 +1,28 @@
 @import "tailwindcss";
 
-:root {
-  --background: #ffffff;
-  --foreground: #171717;
+/* ===== Paleta ===== */
+:root{
+  --ink: #0E1512;            /* texto */
+  --bg:  #FFFFFF;            /* fundo */
+  --brand-orange: #FF5200;   /* NOVO */
+  --brand-green:  #1C9B30;   /* Pará */
+  --brand-dark:   #0B100C;   /* apoio escuro (cards/fundos) */
 }
 
-@theme inline {
-  --color-background: var(--background);
-  --color-foreground: var(--foreground);
-  --font-sans: var(--font-geist-sans);
-  --font-mono: var(--font-geist-mono);
-}
+html, body { height: 100%; }
+body { color: var(--ink); background: var(--bg); }
 
-@media (prefers-color-scheme: dark) {
-  :root {
-    --background: #0a0a0a;
-    --foreground: #ededed;
-  }
-}
+/* ===== Utilitários ===== */
+.container-p { @apply max-w-6xl mx-auto px-4 sm:px-6; }
+.btn { @apply inline-flex items-center justify-center gap-2 rounded-xl px-5 py-3 font-semibold; }
+.btn-primary { background: var(--brand-green); @apply text-white hover:opacity-90 transition; }
+.btn-outline { @apply border border-neutral-200 hover:bg-neutral-50; }
+.badge { @apply inline-flex items-center rounded-full px-3 py-1 text-xs font-semibold bg-neutral-100; }
+.card { @apply rounded-2xl shadow border border-neutral-100 bg-white; }
+.section { @apply py-14 sm:py-20; }
+.h1 { @apply text-4xl sm:text-5xl font-extrabold tracking-tight; }
+.h2 { @apply text-2xl sm:text-3xl font-bold; }
+.p-lg { @apply text-[17px] leading-relaxed text-neutral-700; }
 
-body {
-  background: var(--background);
-  color: var(--foreground);
-  font-family: Arial, Helvetica, sans-serif;
-}
+.text-brand-orange { color: var(--brand-orange); }
+.bg-brand-green { background: var(--brand-green); }
